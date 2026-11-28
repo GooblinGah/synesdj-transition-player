@@ -34,5 +34,18 @@
       11.039342403628117,
       19.099342403628118
     ]
+  },
+  {
+    "slug": "off-the-wall-vogue-auto",
+    "title": "Off the Wall \u2192 Vogue (Edit) \u00b7 automatic cues",
+    "duration": 23.130907029478458,
+    "overlap": [
+      11.050657596371883,
+      19.110657596371883
+    ],
+    "methods": {
+      "24": "24 training recordings",
+      "expanded": "62 training recordings"
+    }
   }
 ]

@@ -1,7 +1,6 @@
 'use strict';
 
 const byId = id => document.getElementById(id);
-const takes = ['random', 'adversarial'];
 const takeLabels = {random:'random noise shaping', adversarial:'adversarial noise shaping'};
 const format = time => Math.floor(time / 60) + ':' + String(Math.floor(time % 60)).padStart(2,'0');
 let trials = [], index = 0, chosen = 0, revision = 0;
@@ -81,7 +80,7 @@ function reveal() {
   const item = trial();
   document.querySelectorAll('[data-vote]').forEach(el => el.setAttribute('aria-pressed',String(el.dataset.vote === item.vote)));
   byId('answer').textContent = item.vote === undefined ? 'Choose to reveal the methods. Your choice stays in this tab.' :
-    'Mix A used ' + takeLabels[item.order[0]] + '. Mix B used ' + takeLabels[item.order[1]] + '.';
+    'Mix A used ' + item.labels[item.order[0]] + '. Mix B used ' + item.labels[item.order[1]] + '.';
 }
 function select(i) {
   stop(); index = i; revision++; buffers = null; loading = false; position = 0;
@@ -102,12 +101,14 @@ byId('jump').onclick = () => { if (trials.length) seekTo(trial().overlap[0]); };
 setInterval(() => { if (playing) redraw(); },100);
 (async () => {
   try {
-    const response = await fetch('blind/trials.json?v=4');
+    const response = await fetch('blind/trials.json?v=5');
     if (!response.ok) throw new Error('trials');
     trials = await response.json();
     trials.forEach((item,i) => {
       const flip = crypto.getRandomValues(new Uint8Array(1))[0] & 1;
-      item.order = flip ? [...takes].reverse() : [...takes];
+      item.labels = item.methods || takeLabels;
+      const methods = Object.keys(item.labels);
+      item.order = flip ? methods.reverse() : methods;
       const btn = document.createElement('button');
       btn.className = 'pick'; btn.textContent = item.title; btn.onclick = () => select(i);
       byId('trials').append(btn);

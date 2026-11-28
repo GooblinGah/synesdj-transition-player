@@ -1,0 +1,124 @@
+{
+  "cue_scaling": {
+    "held_out_songs": 664,
+    "trials_per_song": 4,
+    "chance": 0.5,
+    "cycle": {
+      "entry_accuracy": 0.6475903391838074,
+      "exit_accuracy": 0.6219879388809204
+    },
+    "models": {
+      "24": {
+        "train_recordings": 24,
+        "entry_accuracy": 0.6231174468994141,
+        "exit_accuracy": 0.6170933842658997
+      },
+      "256": {
+        "train_recordings": 256,
+        "entry_accuracy": 0.6344126462936401,
+        "exit_accuracy": 0.6404367685317993
+      },
+      "full": {
+        "train_recordings": 2437,
+        "entry_accuracy": 0.6148343086242676,
+        "exit_accuracy": 0.6059864163398743
+      }
+    }
+  },
+  "stem_scaling": {
+    "small_training_recordings": 24,
+    "large_training_recordings": 62,
+    "held_out_recordings": 8,
+    "training_episodes_per_arm": 5760,
+    "optimizer_steps_per_arm": 960,
+    "parameters": 59786,
+    "test_episodes": 160,
+    "same_draws": {
+      "pilot": {
+        "different_recordings_overlap": {
+          "diffusion": 0.975,
+          "direct": 0.99375,
+          "spectral_distance": 0.94375
+        },
+        "different_recordings_previous": {
+          "diffusion": 0.95625,
+          "direct": 0.94375,
+          "spectral_distance": 0.86875
+        },
+        "same_recording_overlap": {
+          "diffusion": 0.575,
+          "direct": 0.74375,
+          "spectral_distance": 0.5125
+        },
+        "same_recording_previous": {
+          "diffusion": 0.3,
+          "direct": 0.34375,
+          "spectral_distance": 0.30625
+        },
+        "snr_db": 8.70855859882234,
+        "snr_gain_db": 0.9878853698474654
+      },
+      "expanded": {
+        "different_recordings_overlap": {
+          "diffusion": 0.975,
+          "direct": 1.0,
+          "spectral_distance": 0.94375
+        },
+        "different_recordings_previous": {
+          "diffusion": 0.95,
+          "direct": 0.95,
+          "spectral_distance": 0.86875
+        },
+        "same_recording_overlap": {
+          "diffusion": 0.58125,
+          "direct": 0.75625,
+          "spectral_distance": 0.5125
+        },
+        "same_recording_previous": {
+          "diffusion": 0.3,
+          "direct": 0.3375,
+          "spectral_distance": 0.30625
+        },
+        "snr_db": 8.599913572460245,
+        "snr_gain_db": 0.4644337544364916
+      }
+    },
+    "reconstruction_snr_db": {
+      "pilot": {
+        "linear": 8.010238616004353,
+        "direct": 10.038121687107191,
+        "diffusion": 8.708558569662744,
+        "selected_diffusion": 8.648580616279952,
+        "oracle": 13.210303646073088
+      },
+      "expanded": {
+        "linear": 8.010238374281695,
+        "direct": 9.887803717939143,
+        "diffusion": 8.599913572460245,
+        "selected_diffusion": 8.537506786985436,
+        "oracle": 13.210303405978708
+      }
+    }
+  },
+  "audition": {
+    "title": "Off the Wall \u2192 Vogue (Edit) \u00b7 automatic cues",
+    "outgoing_source_seconds": 204.11732426303857,
+    "incoming_source_seconds": 166.35467120181406,
+    "clip_overlap_seconds": [
+      11.050657596371883,
+      19.110657596371883
+    ],
+    "beat_check": {
+      "beat": {
+        "n": 17,
+        "median_ms": 21.1,
+        "p90_ms": 21.1
+      },
+      "bar": {
+        "n": 5,
+        "median_ms": 21.1,
+        "p90_ms": 21.1
+      }
+    }
+  }
+}
