@@ -73,5 +73,18 @@
       "pilot": "the 128-song diffusion pilot after 480 pretraining updates",
       "adapted": "the same pilot with its stem faders adapted to reconstruct clean spectra in one pass over 4,000 songs (752 updates)"
     }
+  },
+  {
+    "slug": "off-the-wall-vogue-4000",
+    "title": "Off the Wall \u2192 Vogue (Edit) \u00b7 pretraining scale (4,000 songs)",
+    "duration": 23.130907029478458,
+    "overlap": [
+      11.050657596371883,
+      19.110657596371883
+    ],
+    "methods": {
+      "reference": "128-song diffusion model, 12,000 pretraining updates",
+      "selected": "4,000-song diffusion model, 12,000 pretraining updates and 1,000 GAN fine-tuning updates"
+    }
   }
 ]
