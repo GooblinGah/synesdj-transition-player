@@ -5,3 +5,5 @@ A static listening page for three transition experiments. Choose a track pair an
 The four synchronized waveforms show vocal, drum, bass, and other activity estimated by Demucs from each finished recording. Each point represents 40 ms of RMS level on a common logarithmic scale. The shaded interval is the four-bar overlap. Ticks show the measured beats, tall lines mark bars, and the orange line marks the drum handoff in the stem mix. Both versions use the same pitch-preserving tempo adjustment.
 
 Serve the repository root with `python3 -m http.server 8080` or open the published GitHub Pages site.
+
+The blind diffusion test at `ab.html` compares two models on the three fixed transitions. Playback uses one Web Audio clock for both versions. A/B labels are randomized per pair on page load. The reveal and preferences stay in browser memory. Aggregate held-out results are in [the benchmark](blind/benchmark.json).

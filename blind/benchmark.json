@@ -1,0 +1,157 @@
+{
+  "experiment": "Two diffusion fine-tunes from the same checkpoint, with random or adversarial shaping of the injected music interference.",
+  "training_recordings": 24,
+  "held_out_recordings": 8,
+  "training_examples_per_arm": 1728,
+  "choices_per_example": 4,
+  "shared_stress_examples": 160,
+  "shared_stress": {
+    "random": {
+      "random": {
+        "top1": 0.98125,
+        "median_spectral_snr_db": 8.975625038146973
+      },
+      "adversarial": {
+        "top1": 0.9875,
+        "median_spectral_snr_db": 8.81127643585205
+      },
+      "median_paired_snr_delta_b_minus_a_db": -0.09106683731079102
+    },
+    "frozen_adversary": {
+      "random": {
+        "top1": 0.93125,
+        "median_spectral_snr_db": 7.728521108627319
+      },
+      "adversarial": {
+        "top1": 0.9375,
+        "median_spectral_snr_db": 7.604165077209473
+      },
+      "median_paired_snr_delta_b_minus_a_db": -0.0652153491973877
+    }
+  },
+  "ordinary_music": {
+    "random": {
+      "different_recordings_overlap": {
+        "diffusion": 0.975,
+        "direct": 0.99375,
+        "spectral_distance": 0.94375
+      },
+      "different_recordings_previous": {
+        "diffusion": 0.9625,
+        "direct": 0.94375,
+        "spectral_distance": 0.86875
+      },
+      "same_recording_overlap": {
+        "diffusion": 0.525,
+        "direct": 0.75,
+        "spectral_distance": 0.5125
+      },
+      "same_recording_previous": {
+        "diffusion": 0.3,
+        "direct": 0.325,
+        "spectral_distance": 0.30625
+      },
+      "snr_db": 9.158173444030673,
+      "snr_gain_db": 0.8753347335302022
+    },
+    "adversarial": {
+      "different_recordings_overlap": {
+        "diffusion": 0.975,
+        "direct": 1.0,
+        "spectral_distance": 0.94375
+      },
+      "different_recordings_previous": {
+        "diffusion": 0.95,
+        "direct": 0.93125,
+        "spectral_distance": 0.86875
+      },
+      "same_recording_overlap": {
+        "diffusion": 0.63125,
+        "direct": 0.7625,
+        "spectral_distance": 0.5125
+      },
+      "same_recording_previous": {
+        "diffusion": 0.325,
+        "direct": 0.34375,
+        "spectral_distance": 0.30625
+      },
+      "snr_db": 9.086902422841906,
+      "snr_gain_db": 0.7587703998339217
+    }
+  },
+  "corruption_comparison_on_music": {
+    "music": {
+      "different_recordings_overlap": {
+        "diffusion": 0.975,
+        "direct": 0.99375,
+        "spectral_distance": 0.94375
+      },
+      "different_recordings_previous": {
+        "diffusion": 0.95625,
+        "direct": 0.94375,
+        "spectral_distance": 0.86875
+      },
+      "same_recording_overlap": {
+        "diffusion": 0.575,
+        "direct": 0.74375,
+        "spectral_distance": 0.5125
+      },
+      "same_recording_previous": {
+        "diffusion": 0.3,
+        "direct": 0.34375,
+        "spectral_distance": 0.30625
+      },
+      "snr_db": 8.70855856990426,
+      "snr_gain_db": 0.9878850660217762
+    },
+    "windowed_gaussian": {
+      "different_recordings_overlap": {
+        "diffusion": 0.8875,
+        "direct": 0.95625,
+        "spectral_distance": 0.94375
+      },
+      "different_recordings_previous": {
+        "diffusion": 0.78125,
+        "direct": 0.83125,
+        "spectral_distance": 0.86875
+      },
+      "same_recording_overlap": {
+        "diffusion": 0.3875,
+        "direct": 0.6125,
+        "spectral_distance": 0.5125
+      },
+      "same_recording_previous": {
+        "diffusion": 0.25625,
+        "direct": 0.3125,
+        "spectral_distance": 0.30625
+      },
+      "snr_db": 7.37363158601106,
+      "snr_gain_db": -0.7909923411126665
+    },
+    "white": {
+      "different_recordings_overlap": {
+        "diffusion": 0.775,
+        "direct": 0.96875,
+        "spectral_distance": 0.94375
+      },
+      "different_recordings_previous": {
+        "diffusion": 0.53125,
+        "direct": 0.85,
+        "spectral_distance": 0.86875
+      },
+      "same_recording_overlap": {
+        "diffusion": 0.5875,
+        "direct": 0.725,
+        "spectral_distance": 0.5125
+      },
+      "same_recording_previous": {
+        "diffusion": 0.28125,
+        "direct": 0.3,
+        "spectral_distance": 0.30625
+      },
+      "snr_db": 7.0644451674022,
+      "snr_gain_db": -0.9740482767642957
+    }
+  },
+  "reference": "https://arxiv.org/pdf/2110.06525v2"
+}

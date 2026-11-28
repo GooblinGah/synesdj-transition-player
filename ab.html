@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111114">
+<title>Blind diffusion test · SynesDJ</title>
+<link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="ab.css">
+<script src="ab.js" defer></script>
+</head>
+<body>
+<header><div class="wrap brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>SynesDJ <a href="./">Transition room</a></div></header>
+<main class="wrap">
+  <div class="intro"><h1>Blind mix test<span>.</span></h1><p>Same songs, timing and loudness. Switch between the two mixes, then choose which transition you prefer.</p></div>
+  <div class="layout">
+    <aside><h2>Transitions</h2><nav id="trials" aria-label="Choose a transition"></nav></aside>
+    <section class="deck" aria-labelledby="track">
+      <div class="deck-head">
+        <div class="versions" role="group" aria-label="Listening version"><button data-take="0" aria-pressed="true">Mix A</button><button data-take="1" aria-pressed="false">Mix B</button></div>
+        <h2 id="track">Loading transitions…</h2><p id="blend"></p>
+      </div>
+      <div class="transport">
+        <button id="play" type="button" aria-label="Play" disabled><span class="play-icon"></span></button>
+        <span id="now">0:00</span><input id="seek" type="range" min="0" step=".01" value="0" aria-label="Playback position"><span id="end"></span>
+      </div>
+      <div class="ab-panel">
+        <button id="jump" class="text-button">Start at the transition</button>
+        <h3>Which mix do you prefer?</h3>
+        <div id="votes"><button data-vote="0">Mix A</button><button data-vote="1">Mix B</button><button data-vote="tie">No preference</button></div>
+        <p id="answer" role="status" aria-live="polite">Choose to reveal the methods. Your choice stays in this tab.</p>
+      </div>
+      <div id="message" role="status"></div>
+    </section>
+  </div>
+</main>
+</body></html>

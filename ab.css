@@ -1,0 +1,5 @@
+.brand a,.intro a,.text-button{color:var(--lilac);text-decoration:underline;text-underline-offset:3px;font:inherit}
+.brand a{margin-left:auto;font-size:.95rem;letter-spacing:normal}.text-button{border:0;background:transparent;padding:0}
+#trials{display:grid;gap:8px}.ab-panel{padding:0 clamp(18px,3vw,32px) 26px}.ab-panel h3{margin:24px 0 11px}
+#votes{display:flex;gap:8px;flex-wrap:wrap}#votes button{border:1px solid var(--line);background:#28242d;color:var(--text);padding:8px 14px;border-radius:7px;font:inherit}
+#votes button[aria-pressed=true]{border-color:var(--lilac);color:var(--lilac)}#answer{font-size:.94rem;line-height:1.5;color:var(--muted);margin-top:12px}
