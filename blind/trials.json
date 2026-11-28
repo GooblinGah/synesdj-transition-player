@@ -86,5 +86,22 @@
       "reference": "128-song diffusion model, 12,000 pretraining updates",
       "selected": "4,000-song diffusion model, 12,000 pretraining updates and 1,000 GAN fine-tuning updates"
     }
+  },
+  {
+    "slug": "homecoming-silly-watch-4k",
+    "title": "Homecoming \u2192 Silly Watch \u00b7 4,000-song fader model",
+    "duration": 20.774784580498867,
+    "overlap": [
+      9.727301587301588,
+      17.092290249433105
+    ],
+    "methods": {
+      "pilot": "the 128-song diffusion pilot after 480 pretraining updates",
+      "new-model": "the same pilot with its stem faders adapted to reconstruct clean spectra in one pass over 4,000 songs (752 updates)"
+    },
+    "direct": {
+      "arm": "new-model",
+      "label": "Play 4k mix"
+    }
   }
 ]

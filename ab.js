@@ -86,6 +86,15 @@ function select(i) {
   stop(); index = i; revision++; buffers = null; loading = false; position = 0;
   const item = trial();
   byId('track').textContent = item.title;
+  const direct = byId('direct-mix');
+  direct.hidden = !item.direct || !Object.hasOwn(item.labels, item.direct.arm);
+  if (!direct.hidden) {
+    direct.href = 'blind/' + item.slug + '-' + item.direct.arm + '.flac';
+    direct.textContent = item.direct.label;
+  } else {
+    direct.removeAttribute('href');
+    direct.textContent = '';
+  }
   byId('blend').textContent = 'Transition ' + format(item.overlap[0]) + '–' + format(item.overlap[1]);
   byId('seek').max = item.duration; byId('end').textContent = format(item.duration);
   [...byId('trials').children].forEach((el,n) => el.setAttribute('aria-pressed',String(n === i)));
@@ -101,7 +110,7 @@ byId('jump').onclick = () => { if (trials.length) seekTo(trial().overlap[0]); };
 setInterval(() => { if (playing) redraw(); },100);
 (async () => {
   try {
-    const response = await fetch('blind/trials.json?v=8');
+    const response = await fetch('blind/trials.json?v=9');
     if (!response.ok) throw new Error('trials');
     trials = await response.json();
     trials.forEach((item,i) => {
