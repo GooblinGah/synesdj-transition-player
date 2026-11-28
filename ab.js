@@ -102,7 +102,7 @@ byId('jump').onclick = () => { if (trials.length) seekTo(trial().overlap[0]); };
 setInterval(() => { if (playing) redraw(); },100);
 (async () => {
   try {
-    const response = await fetch('blind/trials.json');
+    const response = await fetch('blind/trials.json?v=4');
     if (!response.ok) throw new Error('trials');
     trials = await response.json();
     trials.forEach((item,i) => {
@@ -112,6 +112,7 @@ setInterval(() => { if (playing) redraw(); },100);
       btn.className = 'pick'; btn.textContent = item.title; btn.onclick = () => select(i);
       byId('trials').append(btn);
     });
-    select(0);
+    const requested = new URLSearchParams(location.search).get('pair');
+    select(Math.max(0, trials.findIndex(item => item.slug === requested)));
   } catch { setMessage('The listening test could not load. Refresh to retry.'); }
 })();
