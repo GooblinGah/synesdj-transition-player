@@ -60,5 +60,18 @@
       "supervised": "diffusion with supervised fine-tuning",
       "gan": "diffusion with GAN fine-tuning"
     }
+  },
+  {
+    "slug": "off-the-wall-vogue-reconstruction",
+    "title": "Off the Wall \u2192 Vogue (Edit) \u00b7 stem fader reconstruction",
+    "duration": 23.130907029478458,
+    "overlap": [
+      11.050657596371883,
+      19.110657596371883
+    ],
+    "methods": {
+      "pilot": "the 128-song diffusion pilot after 480 pretraining updates",
+      "adapted": "the same pilot with its stem faders adapted to reconstruct clean spectra in one pass over 4,000 songs (752 updates)"
+    }
   }
 ]
