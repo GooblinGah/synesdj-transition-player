@@ -120,5 +120,22 @@
       "arm": "new-model",
       "label": "Play 4k mix"
     }
+  },
+  {
+    "slug": "no-bystanders-x2-vocal-reward",
+    "title": "NO BYSTANDERS \u2192 x2 \u00b7 learned vocal handoff",
+    "duration": 17.95578231292517,
+    "overlap": [
+      8.133174603174604,
+      14.670680272108843
+    ],
+    "methods": {
+      "control": "the 4k diffusion model with 192 more reconstruction updates on 144 songs",
+      "reward": "the same 4k model, songs and updates, with an additional vocal handoff loss during training"
+    },
+    "direct": {
+      "arm": "reward",
+      "label": "Play vocal-reward mix"
+    }
   }
 ]
