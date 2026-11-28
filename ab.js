@@ -110,7 +110,7 @@ byId('jump').onclick = () => { if (trials.length) seekTo(trial().overlap[0]); };
 setInterval(() => { if (playing) redraw(); },100);
 (async () => {
   try {
-    const response = await fetch('blind/trials.json?v=11');
+    const response = await fetch('blind/trials.json?v=12');
     if (!response.ok) throw new Error('trials');
     trials = await response.json();
     trials.forEach((item,i) => {

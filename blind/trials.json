@@ -137,5 +137,22 @@
       "arm": "reward",
       "label": "Play vocal-reward mix"
     }
+  },
+  {
+    "slug": "no-bystanders-x2-vocal-cut",
+    "title": "NO BYSTANDERS \u2192 x2 \u00b7 vocal handoff after the pickup",
+    "duration": 17.95578231292517,
+    "overlap": [
+      8.133174603174604,
+      14.670680272108843
+    ],
+    "methods": {
+      "standard": "the 4,000-song diffusion model with its sampled vocal fader",
+      "cut": "the same 4,000-song model with a render-time vocal edit that keeps x2 in front after the pickup"
+    },
+    "direct": {
+      "arm": "cut",
+      "label": "Play phrase edit"
+    }
   }
 ]
