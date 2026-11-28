@@ -1,9 +1,10 @@
 'use strict';
 
+const mediaRevision = '?v=beat-sync-2';
 const tracks = [
-  {slug:'homecoming', from:'Homecoming', to:'Silly Watch', artists:'Lil Uzi Vert', color:'#c09bf1', duration:20.2407, blend:[9.2003,16.5606]},
-  {slug:'off-the-wall', from:'Off the Wall', to:'Afro House (Remix 2)', artists:'Michael Jackson / Dj Gelson Gelson Official', color:'#e89656', duration:22.168, blend:[10.0693,18.1333]},
-  {slug:'no-bystanders', from:'NO BYSTANDERS', to:'x2', artists:'Travis Scott / Lil Uzi Vert', color:'#55c7ad', duration:18.14, blend:[8.1707,14.6987]},
+  {slug:'homecoming', from:'Homecoming', to:'Silly Watch', artists:'Lil Uzi Vert', color:'#c09bf1', duration:20.77478, blend:[9.72730,17.09229], beats:[9.7273,10.1898,10.6498,11.1098,11.5698,12.0298,12.4923,12.9598,13.4248,13.8798,14.3348,14.7998,15.2648,15.7198,16.1723,16.6298,17.0923]},
+  {slug:'off-the-wall', from:'Off the Wall', to:'Afro House (Remix 2)', artists:'Michael Jackson / Dj Gelson Gelson Official', color:'#e89656', duration:23.12141, blend:[11.03934,19.09934], beats:[11.03934,11.54434,12.04934,12.54934,13.04934,13.54934,14.05434,14.56434,15.06934,15.56934,16.06934,16.57434,17.08434,17.59434,18.10434,18.60434,19.09934]},
+  {slug:'no-bystanders', from:'NO BYSTANDERS', to:'x2', artists:'Travis Scott / Lil Uzi Vert', color:'#55c7ad', duration:17.95578, blend:[8.13317,14.67068], beats:[8.13317,8.54067,8.95067,9.36067,9.77067,10.18067,10.58817,10.99067,11.39317,11.80067,12.21067,12.62067,13.03067,13.44067,13.85067,14.26067,14.67067]},
 ];
 const lanes = [['vocals','#c5a3ff'],['drums','#f6a36c'],['bass','#63d4bc'],['other','#8dacff']];
 const el = id => document.getElementById(id);
@@ -59,8 +60,12 @@ function draw() {
       if (h > 0.4) ctx.fillRect(x,mid-h/2,2,h);
     }
   });
-  ctx.fillStyle = '#ffffff30';
-  ctx.fillRect(start,0,1,height); ctx.fillRect(end,0,1,height);
+  track().beats.forEach((beat, index) => {
+    const isBar = index % 4 === 0;
+    const isDrumHandoff = version === 'stems' && index === 8;
+    ctx.fillStyle = isDrumHandoff ? '#f6a36c' : (isBar ? '#ffffff55' : '#ffffff88');
+    ctx.fillRect(width * beat / duration, 0, 1, isBar ? height : 5);
+  });
   ctx.fillStyle = '#faf6ff';
   ctx.fillRect(Math.min(width-2,current().currentTime/duration*width),0,2,height);
 }
@@ -91,7 +96,7 @@ async function loadWaves() {
   update();
   if (waves) return;
   try {
-    const response = await fetch('waveforms/' + key + '.json');
+    const response = await fetch('waveforms/' + key + '.json' + mediaRevision);
     if (!response.ok) throw new Error('Waveform unavailable');
     const data = await response.json();
     cachedWaves.set(key,data);
@@ -119,7 +124,7 @@ function loadTrack(index) {
   selected = index;
   const item = track();
   for (const [key,player] of Object.entries(players)) {
-    player.src = 'audio/' + item.slug + '-' + key + '.wav';
+    player.src = 'audio/' + item.slug + '-' + key + '.wav' + mediaRevision;
     player.load();
   }
   el('title').textContent = item.from + ' → ' + item.to;
