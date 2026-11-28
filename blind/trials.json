@@ -103,5 +103,22 @@
       "arm": "new-model",
       "label": "Play 4k mix"
     }
+  },
+  {
+    "slug": "no-bystanders-x2-4k",
+    "title": "NO BYSTANDERS \u2192 x2 \u00b7 original and 4,000-song model",
+    "duration": 17.95578231292517,
+    "overlap": [
+      8.133174603174604,
+      14.670680272108843
+    ],
+    "methods": {
+      "original": "Original pre-diffusion beat-synced stem mix",
+      "new-model": "128-song pilot, 480 pretraining updates, then clean-spectrum fader adaptation on 4,000 songs for 752 updates"
+    },
+    "direct": {
+      "arm": "new-model",
+      "label": "Play 4k mix"
+    }
   }
 ]
