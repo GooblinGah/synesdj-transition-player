@@ -10,6 +10,7 @@ const el = id => document.getElementById(id);
 const seek = el('seek');
 const canvas = el('waves');
 const ctx = canvas.getContext('2d');
+const meters = document.querySelectorAll('.labels i');
 const play = el('play');
 const players = {stems:new Audio(), crossfade:new Audio()};
 const cachedWaves = new Map();
@@ -44,6 +45,9 @@ function draw() {
     ctx.fillStyle = '#3a3741';
     ctx.fillRect(0, mid, width, 1);
     const values = waves?.stems[name];
+    const bin = values && Math.min(values.length-1, Math.floor(current().currentTime/waves.hopSeconds));
+    const activity = values && !current().paused ? values[bin] / 255 : 0;
+    meters[index].style.transform = 'scaleX(' + activity + ')';
     if (!values) return;
     ctx.fillStyle = color;
     for (let x=0; x<width; x+=3) {
@@ -101,7 +105,9 @@ async function start() {
   const player = current();
   try {
     if (player.ended) player.currentTime = 0;
-    await player.play();
+    const playback = player.play();
+    update();
+    await playback;
   } catch (error) {
     if (player === current() && error.name !== 'AbortError') el('message').textContent = 'Audio could not start. Press play to retry.';
   }
