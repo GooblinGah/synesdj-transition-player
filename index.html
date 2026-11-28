@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111114">
+<title>Transition room · SynesDJ</title>
+<link rel="stylesheet" href="room.css">
+<script src="player.js" defer></script>
+</head>
+<body>
+<header><div class="wrap brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>SynesDJ</div></header>
+<main class="wrap">
+  <div class="intro"><h1>Transition room<span>.</span></h1><p>Listen to the stem mix and crossfade at the same cue.</p></div>
+  <div class="layout">
+    <aside><h2>Transitions</h2><nav id="library" aria-label="Select a transition"></nav></aside>
+    <section class="deck" aria-label="Audio player">
+      <div class="record" aria-hidden="true"></div>
+      <div class="deck-head">
+        <div class="versions" role="group" aria-label="Mix version"><button data-version="stems" aria-pressed="true">Stem mix</button><button data-version="crossfade" aria-pressed="false">Crossfade</button></div>
+        <h2 id="title"></h2><p id="artists"></p>
+      </div>
+      <section class="scope" aria-label="Stem visualizer">
+        <div class="scope-heading"><h3>Stem activity</h3><span id="blend"></span></div>
+        <div class="lanes"><div class="labels" aria-hidden="true"><span>Vocals</span><span>Drums</span><span>Bass</span><span>Other</span></div><canvas id="waves" role="img" aria-label="Activity in four separated stems over the clip. The shaded interval marks the transition."></canvas></div>
+      </section>
+      <div class="transport">
+        <button id="play" type="button" aria-label="Play"><span class="play-icon"></span></button>
+        <span id="now">0:00</span><input type="range" id="seek" aria-label="Playback position" min="0" value="0" step="0.01"><span id="end"></span>
+      </div>
+      <div id="message" role="status" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+<noscript>This player uses JavaScript. <a href="audio/homecoming-stems.wav">Play Homecoming into Silly Watch</a>.</noscript>
+</body></html>
