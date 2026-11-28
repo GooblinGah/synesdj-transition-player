@@ -47,5 +47,18 @@
       "24": "24 training recordings",
       "expanded": "62 training recordings"
     }
+  },
+  {
+    "slug": "off-the-wall-vogue-gan",
+    "title": "Off the Wall \u2192 Vogue (Edit) \u00b7 diffusion and GAN",
+    "duration": 23.130907029478458,
+    "overlap": [
+      11.050657596371883,
+      19.110657596371883
+    ],
+    "methods": {
+      "supervised": "diffusion with supervised fine-tuning",
+      "gan": "diffusion with GAN fine-tuning"
+    }
   }
 ]
